@@ -1,1256 +1,526 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kitchen Verbs - Interactive Lesson</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Amiri&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
-            --white: #ffffff;
-            --text-dark: #1f2937;
-            --accent-purple: #8b5cf6;
-            --accent-blue: #0ea5e9;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-            --radius: 20px;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: var(--primary-gradient);
-            background-attachment: fixed;
-            color: var(--text-dark);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-        }
-
-        header {
-            background: var(--white);
-            padding: 40px 20px;
-            text-align: center;
-            border-bottom: 2px solid #f3f4f6;
-        }
-
-        h1 {
-            font-family: 'Amiri', serif;
-            font-size: 2.8rem;
-            color: var(--accent-purple);
-            margin-bottom: 10px;
-        }
-
-        .intro-ar {
-            font-family: 'Amiri', serif;
-            font-size: 1.3rem;
-            color: #4b5563;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .tab-nav {
-            display: flex;
-            background: #f8fafc;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .tab-link {
-            flex: 1;
-            padding: 18px 10px;
-            border: none;
-            background: none;
-            font-weight: 600;
-            color: #64748b;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            outline: none;
-            font-size: 1rem;
-        }
-
-        .tab-link.active {
-            color: var(--accent-purple);
-            border-bottom: 4px solid var(--accent-purple);
-            background: var(--white);
-        }
-
-        .tab-content {
-            display: none;
-            padding: 40px;
-            animation: fadeIn 0.4s ease;
-        }
-
-        .tab-content.active { display: block; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .category-section { margin-bottom: 40px; }
-
-        .category-title {
-            color: var(--accent-purple);
-            margin-bottom: 20px;
-            padding-left: 10px;
-            border-left: 5px solid var(--accent-purple);
-            font-size: 1.5rem;
-        }
-
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            background: var(--white);
-            padding: 25px;
-            border-radius: var(--radius);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
-            border: 1px solid #f1f5f9;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.15);
-        }
-
-        .word-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .verb-icon {
-            width: 50px;
-            height: 50px;
-            object-fit: cover;
-            border-radius: 12px;
-            flex-shrink: 0;
-            background-color: #f8fafc;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-        }
-
-        .word-text {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            flex: 1;
-        }
-
-        .english-word {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--accent-purple);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .arabic-trans { 
-            font-family: 'Amiri', serif; 
-            color: #1e293b; 
-            font-size: 1.3rem; 
-        }
-
-        .phonetic { 
-            color: #0ea5e9; 
-            font-style: italic; 
-            font-size: 1.2rem; 
-            font-family: 'Amiri', serif;
-        }
-
-        .definition {
-            font-size: 0.9rem;
-            color: #4b5563;
-            margin-bottom: 12px;
-            background: #f1f5f9;
-            padding: 8px 12px;
-            border-radius: 8px;
-            line-height: 1.4;
-        }
-
-        .examples-list { list-style: none; font-size: 0.9rem; }
-        .examples-list li {
-            margin-bottom: 6px;
-            padding-left: 20px;
-            position: relative;
-            color: #374151;
-            line-height: 1.4;
-        }
-
-        .examples-list li::before {
-            content: "→";
-            color: var(--accent-blue);
-            position: absolute;
-            left: 0;
-            font-weight: bold;
-        }
-
-        .speaker-btn {
-            background: var(--accent-purple);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-            margin-left: 8px;
-        }
-
-        .speaker-btn:hover {
-            background: #7c3aed;
-            transform: scale(1.1);
-        }
-
-        .speaker-btn:active {
-            transform: scale(0.95);
-        }
-
-        .sentence-btn {
-            background: var(--accent-blue);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            padding: 4px 10px;
-            cursor: pointer;
-            font-size: 0.75rem;
-            margin-left: 6px;
-            transition: all 0.2s;
-        }
-
-        .sentence-btn:hover {
-            background: #0284c7;
-        }
-
-        .dialogue-box {
-            background: #fdf4ff;
-            padding: 25px;
-            border-radius: var(--radius);
-            margin-bottom: 25px;
-            border-right: 6px solid var(--accent-purple);
-        }
-
-        .dialogue-title {
-            color: var(--accent-purple);
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        .dialogue-line { margin-bottom: 10px; font-size: 1.05rem; line-height: 1.5; }
-        .dialogue-line strong { color: var(--accent-purple); }
-
-        .dialogue-play-btn {
-            background: var(--accent-purple);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 8px 16px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
-            transition: all 0.2s;
-        }
-
-        .dialogue-play-btn:hover {
-            background: #7c3aed;
-        }
-
-        .mistake-card {
-            background: #fff;
-            border: 2px solid #f1f5f9;
-            padding: 20px;
-            border-radius: 16px;
-            margin-bottom: 20px;
-        }
-
-        .wrong { color: #ef4444; text-decoration: line-through; display: block; margin-bottom: 5px; font-size: 1rem;}
-        .right { color: #10b981; font-weight: 600; display: block; font-size: 1rem; }
-        .explanation { font-size: 0.9rem; color: #4b5563; margin-top: 8px; border-top: 1px dashed #ccc; padding-top: 8px;}
-
-        .expression-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
-        }
-
-        .expression-english {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--accent-purple);
-        }
-
-        @media (max-width: 768px) {
-            .tab-nav { flex-wrap: wrap; }
-            .tab-link { flex: 50%; font-size: 0.9rem; padding: 14px 8px; }
-            .tab-content { padding: 20px 15px; }
-            h1 { font-size: 2rem; }
-            .card-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cooking Verbs - Interactive ESL Lesson</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #6366f1;
+    --secondary: #a855f7;
+    --accent: #0ea5e9;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --bg: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --text-light: #64748b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text);
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 30px; }
+  header h1 {
+    font-size: 2.5rem; font-weight: 700;
+    color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  header p { color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-top: 8px; }
+  .tabs {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 25px;
+  }
+  .tab-btn {
+    padding: 12px 28px; border: none; border-radius: 50px;
+    background: rgba(255,255,255,0.2); color: #fff; font-family: 'Poppins', sans-serif;
+    font-size: 1rem; font-weight: 500; cursor: pointer; transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.35); transform: translateY(-2px); }
+  .tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .card {
+    background: var(--card-bg); border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12); padding: 28px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 1.4rem; font-weight: 600; color: var(--primary);
+    margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+  }
+  .card-title .icon { font-size: 1.6rem; }
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .word-card {
+    background: #f8fafc; border-radius: 16px; padding: 18px;
+    border: 1px solid #e2e8f0; transition: all 0.3s;
+  }
+  .word-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(99,102,241,0.12); border-color: var(--primary); }
+  .word-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .word-emoji { font-size: 2.2rem; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; }
+  .word-title { flex: 1; }
+  .word-title h3 { font-size: 1.15rem; font-weight: 600; color: var(--text); }
+  .word-phonetic {
+    font-family: 'Amiri', serif; font-style: italic; font-size: 1.2rem;
+    color: var(--accent); direction: rtl; line-height: 1.6;
+  }
+  .word-arabic {
+    font-family: 'Amiri', serif; font-size: 1.15rem; color: var(--text-light);
+    direction: rtl; margin-top: 4px;
+  }
+  .word-definition { font-size: 0.92rem; color: var(--text-light); margin: 10px 0; line-height: 1.5; }
+  .sentence-list { list-style: none; }
+  .sentence-list li {
+    padding: 6px 0; font-size: 0.9rem; color: var(--text);
+    border-bottom: 1px dashed #e2e8f0; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: color 0.2s;
+  }
+  .sentence-list li:last-child { border-bottom: none; }
+  .sentence-list li:hover { color: var(--primary); }
+  .sentence-list li .play-icon { color: var(--accent); font-size: 0.85rem; }
+  .audio-btn {
+    width: 36px; height: 36px; border-radius: 50%; border: none;
+    background: var(--primary); color: #fff; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; font-size: 0.9rem;
+  }
+  .audio-btn:hover { background: var(--secondary); transform: scale(1.1); }
+  .audio-btn.playing { background: var(--success); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  .expr-card {
+    background: #f8fafc; border-radius: 16px; padding: 20px;
+    border: 1px solid #e2e8f0; margin-bottom: 14px;
+  }
+  .expr-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .expr-text { font-size: 1.1rem; font-weight: 600; color: var(--text); flex: 1; }
+  .expr-phonetic {
+    font-family: 'Amiri', serif; font-style: italic; font-size: 1.15rem;
+    color: var(--accent); direction: rtl; margin-bottom: 6px;
+  }
+  .expr-arabic { font-family: 'Amiri', serif; font-size: 1.05rem; color: var(--text-light); direction: rtl; }
+  .expr-meaning { font-size: 0.92rem; color: var(--text-light); margin: 8px 0; }
+  .dialogue-card { background: #f8fafc; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+  .dialogue-title { font-weight: 600; color: var(--primary); margin-bottom: 12px; font-size: 1.05rem; }
+  .dialogue-line { padding: 8px 0; font-size: 0.95rem; line-height: 1.6; }
+  .dialogue-line .speaker { font-weight: 600; color: var(--primary); }
+  .play-dialogue-btn {
+    background: var(--success); color: #fff; border: none;
+    padding: 10px 24px; border-radius: 50px; font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem; font-weight: 500; cursor: pointer; margin-bottom: 14px;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .play-dialogue-btn:hover { background: #16a34a; transform: translateY(-2px); }
+  .mistake-card {
+    background: #f8fafc; border-radius: 16px; padding: 18px;
+    border-left: 4px solid var(--danger); margin-bottom: 14px;
+  }
+  .mistake-wrong {
+    text-decoration: line-through; color: var(--danger);
+    font-size: 1rem; font-weight: 500;
+  }
+  .mistake-right {
+    color: var(--success); font-weight: 700; font-size: 1rem;
+  }
+  .mistake-explain { font-size: 0.9rem; color: var(--text-light); margin-top: 8px; line-height: 1.5; }
+  .category-badge {
+    display: inline-block; padding: 4px 14px; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 500; margin-bottom: 12px;
+  }
+  .badge-prep { background: #dbeafe; color: #1e40af; }
+  .badge-heat { background: #fef3c7; color: #92400e; }
+  .badge-mix { background: #d1fae5; color: #065f46; }
+  .badge-serve { background: #fce7f3; color: #9d174d; }
+  .speed-control { text-align: center; margin-bottom: 20px; }
+  .speed-control label { color: #fff; font-size: 0.9rem; margin-right: 10px; }
+  .speed-control input[type="range"] { vertical-align: middle; }
+  .speed-value { color: #fff; font-weight: 600; margin-left: 8px; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.7rem; }
+    .word-grid { grid-template-columns: 1fr; }
+    .tab-btn { padding: 10px 18px; font-size: 0.9rem; }
+    .card { padding: 18px; }
+  }
+</style>
 <base target="_blank">
 </head>
 <body>
-
 <div class="container">
-    <header>
-        <h1>أفعال الطبخ الأساسية</h1>
-        <p class="intro-ar">تعلم مصطلحات المطبخ باللغة الإنجليزية بطريقة سهلة وممتعة. اضغط على زر السماعة لتسمع النطق الصحيح.</p>
-    </header>
+  <header>
+    <h1>🍳 Cooking Verbs</h1>
+    <p>Interactive ESL Vocabulary Lesson with Audio</p>
+  </header>
 
-    <nav class="tab-nav" role="tablist">
-        <button class="tab-link active" onclick="openTab(event, 'tab1')" type="button">📚 Vocabulary</button>
-        <button class="tab-link" onclick="openTab(event, 'tab2')" type="button">💬 Expressions</button>
-        <button class="tab-link" onclick="openTab(event, 'tab3')" type="button">🗣️ Dialogues</button>
-        <button class="tab-link" onclick="openTab(event, 'tab4')" type="button">⚠️ Mistakes</button>
-    </nav>
+  <div class="speed-control">
+    <label for="speed">🔊 Speech Speed:</label>
+    <input type="range" id="speed" min="0.5" max="1.5" step="0.1" value="0.9">
+    <span class="speed-value" id="speedValue">0.9x</span>
+  </div>
 
-    <div id="tab1" class="tab-content active">
-        <div class="category-section">
-            <h2 class="category-title">Preparation & Cutting</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🔪">🔪</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Chop
-                                <button class="speaker-btn" onclick="speak('Chop')" aria-label="Listen to Chop">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يقطع</span>
-                            <span class="phonetic">(يَقْطَعُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To cut food into small pieces with a knife.</p>
-                    <ul class="examples-list">
-                        <li>I help my mom chop carrots. <button class="sentence-btn" onclick="speak('I help my mom chop carrots.')">▶️</button></li>
-                        <li>Chop the onions for the soup. <button class="sentence-btn" onclick="speak('Chop the onions for the soup.')">▶️</button></li>
-                        <li>Can you chop the chicken? <button class="sentence-btn" onclick="speak('Can you chop the chicken?')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🍞">🍞</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Slice
-                                <button class="speaker-btn" onclick="speak('Slice')" aria-label="Listen to Slice">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يشرح</span>
-                            <span class="phonetic">(يُشَرِّحُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To cut food into thin, flat pieces.</p>
-                    <ul class="examples-list">
-                        <li>Slice the bread for sandwiches. <button class="sentence-btn" onclick="speak('Slice the bread for sandwiches.')">▶️</button></li>
-                        <li>I like to slice tomatoes. <button class="sentence-btn" onclick="speak('I like to slice tomatoes.')">▶️</button></li>
-                        <li>Can you slice the cheese? <button class="sentence-btn" onclick="speak('Can you slice the cheese?')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🎲">🎲</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Dice
-                                <button class="speaker-btn" onclick="speak('Dice')" aria-label="Listen to Dice">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يقطع مكعبات</span>
-                            <span class="phonetic">(يَقْطَعُ مُكَعَّبَاتٍ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To cut food into small cube shapes.</p>
-                    <ul class="examples-list">
-                        <li>Dice the potatoes for soup. <button class="sentence-btn" onclick="speak('Dice the potatoes for soup.')">▶️</button></li>
-                        <li>I will dice the chicken. <button class="sentence-btn" onclick="speak('I will dice the chicken.')">▶️</button></li>
-                        <li>It is easy to dice a mango. <button class="sentence-btn" onclick="speak('It is easy to dice a mango.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🍌">🍌</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Peel
-                                <button class="speaker-btn" onclick="speak('Peel')" aria-label="Listen to Peel">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يقشر</span>
-                            <span class="phonetic">(يَقْشُرُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To remove the skin from fruit or vegetables.</p>
-                    <ul class="examples-list">
-                        <li>I peel the banana. <button class="sentence-btn" onclick="speak('I peel the banana.')">▶️</button></li>
-                        <li>Can you peel the potatoes? <button class="sentence-btn" onclick="speak('Can you peel the potatoes?')">▶️</button></li>
-                        <li>Peel the orange for me. <button class="sentence-btn" onclick="speak('Peel the orange for me.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="💧">💧</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Wash
-                                <button class="speaker-btn" onclick="speak('Wash')" aria-label="Listen to Wash">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يغسل</span>
-                            <span class="phonetic">(يَغْسِلُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To clean something with water.</p>
-                    <ul class="examples-list">
-                        <li>Wash the apples first. <button class="sentence-btn" onclick="speak('Wash the apples first.')">▶️</button></li>
-                        <li>I wash my hands before cooking. <button class="sentence-btn" onclick="speak('I wash my hands before cooking.')">▶️</button></li>
-                        <li>Wash the dishes carefully. <button class="sentence-btn" onclick="speak('Wash the dishes carefully.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="📏">📏</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Measure
-                                <button class="speaker-btn" onclick="speak('Measure')" aria-label="Listen to Measure">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يقيس</span>
-                            <span class="phonetic">(يَقِيسُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To find the exact amount using a cup or spoon.</p>
-                    <ul class="examples-list">
-                        <li>Measure one cup of milk. <button class="sentence-btn" onclick="speak('Measure one cup of milk.')">▶️</button></li>
-                        <li>I need to measure the flour. <button class="sentence-btn" onclick="speak('I need to measure the flour.')">▶️</button></li>
-                        <li>Use a spoon to measure. <button class="sentence-btn" onclick="speak('Use a spoon to measure.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🧀">🧀</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Grate
-                                <button class="speaker-btn" onclick="speak('Grate')" aria-label="Listen to Grate">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يبشر</span>
-                            <span class="phonetic">(يَبْشُرُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To rub food against a rough tool to make small pieces.</p>
-                    <ul class="examples-list">
-                        <li>I grate cheese for pizza. <button class="sentence-btn" onclick="speak('I grate cheese for pizza.')">▶️</button></li>
-                        <li>Grate some carrots for the salad. <button class="sentence-btn" onclick="speak('Grate some carrots for the salad.')">▶️</button></li>
-                        <li>Can you grate the lemon? <button class="sentence-btn" onclick="speak('Can you grate the lemon?')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🥚">🥚</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Break
-                                <button class="speaker-btn" onclick="speak('Break')" aria-label="Listen to Break">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يكسر</span>
-                            <span class="phonetic">(يَكْسُرُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To separate something into pieces using force.</p>
-                    <ul class="examples-list">
-                        <li>Break the eggs into a bowl. <button class="sentence-btn" onclick="speak('Break the eggs into a bowl.')">▶️</button></li>
-                        <li>Break the chocolate bar. <button class="sentence-btn" onclick="speak('Break the chocolate bar.')">▶️</button></li>
-                        <li>Don't break the glass! <button class="sentence-btn" onclick="speak('Don\'t break the glass!')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🧄">🧄</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Crush
-                                <button class="speaker-btn" onclick="speak('Crush')" aria-label="Listen to Crush">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يسحق</span>
-                            <span class="phonetic">(يَسْحَقُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To press something hard until it breaks into small pieces.</p>
-                    <ul class="examples-list">
-                        <li>Crush the garlic. <button class="sentence-btn" onclick="speak('Crush the garlic.')">▶️</button></li>
-                        <li>I crush the ice. <button class="sentence-btn" onclick="speak('I crush the ice.')">▶️</button></li>
-                        <li>Don't crush the biscuits. <button class="sentence-btn" onclick="speak('Don\'t crush the biscuits.')">▶️</button></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="category-section">
-            <h2 class="category-title">Heat & Cooking Methods</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🍳">🍳</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Fry
-                                <button class="speaker-btn" onclick="speak('Fry')" aria-label="Listen to Fry">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يقلي</span>
-                            <span class="phonetic">(يُقَلِّي)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To cook food in hot oil or fat.</p>
-                    <ul class="examples-list">
-                        <li>I like to fry eggs. <button class="sentence-btn" onclick="speak('I like to fry eggs.')">▶️</button></li>
-                        <li>We fry fish for lunch. <button class="sentence-btn" onclick="speak('We fry fish for lunch.')">▶️</button></li>
-                        <li>Don't fry the chicken too long. <button class="sentence-btn" onclick="speak('Don\'t fry the chicken too long.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="♨️">♨️</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Boil
-                                <button class="speaker-btn" onclick="speak('Boil')" aria-label="Listen to Boil">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يغلي</span>
-                            <span class="phonetic">(يَغْلِي)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To cook food in very hot water.</p>
-                    <ul class="examples-list">
-                        <li>Boil water for the tea. <button class="sentence-btn" onclick="speak('Boil water for the tea.')">▶️</button></li>
-                        <li>I boil eggs every morning. <button class="sentence-btn" onclick="speak('I boil eggs every morning.')">▶️</button></li>
-                        <li>Wait for the soup to boil. <button class="sentence-btn" onclick="speak('Wait for the soup to boil.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🍲">🍲</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Simmer
-                                <button class="speaker-btn" onclick="speak('Simmer')" aria-label="Listen to Simmer">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يترك على نار هادئة</span>
-                            <span class="phonetic">(يَتْرُكُ عَلَى نَارٍ هَادِئَةٍ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To cook food slowly in hot liquid that is not boiling.</p>
-                    <ul class="examples-list">
-                        <li>Let the sauce simmer. <button class="sentence-btn" onclick="speak('Let the sauce simmer.')">▶️</button></li>
-                        <li>Simmer the soup for an hour. <button class="sentence-btn" onclick="speak('Simmer the soup for an hour.')">▶️</button></li>
-                        <li>The stew needs to simmer. <button class="sentence-btn" onclick="speak('The stew needs to simmer.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="💨">💨</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Steam
-                                <button class="speaker-btn" onclick="speak('Steam')" aria-label="Listen to Steam">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يطبخ على البخار</span>
-                            <span class="phonetic">(يَطْبُخُ عَلَى الْبُخَارِ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To cook food with hot steam from boiling water.</p>
-                    <ul class="examples-list">
-                        <li>I steam fresh vegetables. <button class="sentence-btn" onclick="speak('I steam fresh vegetables.')">▶️</button></li>
-                        <li>Steam the fish with lemon. <button class="sentence-btn" onclick="speak('Steam the fish with lemon.')">▶️</button></li>
-                        <li>It is healthy to steam food. <button class="sentence-btn" onclick="speak('It is healthy to steam food.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🍗">🍗</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Roast
-                                <button class="speaker-btn" onclick="speak('Roast')" aria-label="Listen to Roast">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يشوي في الفرن</span>
-                            <span class="phonetic">(يَشْوِي فِي الْفُرْنِ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To cook food in the oven with dry heat.</p>
-                    <ul class="examples-list">
-                        <li>Roast the chicken for dinner. <button class="sentence-btn" onclick="speak('Roast the chicken for dinner.')">▶️</button></li>
-                        <li>We roast nuts in winter. <button class="sentence-btn" onclick="speak('We roast nuts in winter.')">▶️</button></li>
-                        <li>My mom can roast a turkey. <button class="sentence-btn" onclick="speak('My mom can roast a turkey.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🎂">🎂</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Bake
-                                <button class="speaker-btn" onclick="speak('Bake')" aria-label="Listen to Bake">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يخبز</span>
-                            <span class="phonetic">(يَخْبِزُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To cook food like bread or cake in the oven.</p>
-                    <ul class="examples-list">
-                        <li>I want to bake a cake. <button class="sentence-btn" onclick="speak('I want to bake a cake.')">▶️</button></li>
-                        <li>Bake cookies for my friends. <button class="sentence-btn" onclick="speak('Bake cookies for my friends.')">▶️</button></li>
-                        <li>My dad can bake bread. <button class="sentence-btn" onclick="speak('My dad can bake bread.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🔥">🔥</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Grill
-                                <button class="speaker-btn" onclick="speak('Grill')" aria-label="Listen to Grill">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يشوي على الشواية</span>
-                            <span class="phonetic">(يَشْوِي عَلَى الشَّوَايَةِ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To cook food over direct heat, usually on a metal grid.</p>
-                    <ul class="examples-list">
-                        <li>Let's grill some meat. <button class="sentence-btn" onclick="speak('Let\'s grill some meat.')">▶️</button></li>
-                        <li>Dad likes to grill corn. <button class="sentence-btn" onclick="speak('Dad likes to grill corn.')">▶️</button></li>
-                        <li>We grill in the garden. <button class="sentence-btn" onclick="speak('We grill in the garden.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🌡️">🌡️</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Heat
-                                <button class="speaker-btn" onclick="speak('Heat')" aria-label="Listen to Heat">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يسخن</span>
-                            <span class="phonetic">(يُسَخِّنُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To make food or a pan hot.</p>
-                    <ul class="examples-list">
-                        <li>Heat the oil in the pan. <button class="sentence-btn" onclick="speak('Heat the oil in the pan.')">▶️</button></li>
-                        <li>I heat my lunch. <button class="sentence-btn" onclick="speak('I heat my lunch.')">▶️</button></li>
-                        <li>Heat the oven to 180 degrees. <button class="sentence-btn" onclick="speak('Heat the oven to 180 degrees.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🍞">🍞</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Toast
-                                <button class="speaker-btn" onclick="speak('Toast')" aria-label="Listen to Toast">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يحمص</span>
-                            <span class="phonetic">(يَحْمُصُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To make bread brown and crispy with heat.</p>
-                    <ul class="examples-list">
-                        <li>I toast bread for breakfast. <button class="sentence-btn" onclick="speak('I toast bread for breakfast.')">▶️</button></li>
-                        <li>Toast it for two minutes. <button class="sentence-btn" onclick="speak('Toast it for two minutes.')">▶️</button></li>
-                        <li>I love my sandwich toasted. <button class="sentence-btn" onclick="speak('I love my sandwich toasted.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🥞">🥞</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Flip
-                                <button class="speaker-btn" onclick="speak('Flip')" aria-label="Listen to Flip">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يقلب</span>
-                            <span class="phonetic">(يُقَلِّبُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To turn food over to cook the other side.</p>
-                    <ul class="examples-list">
-                        <li>Flip the pancake. <button class="sentence-btn" onclick="speak('Flip the pancake.')">▶️</button></li>
-                        <li>I flip the burger. <button class="sentence-btn" onclick="speak('I flip the burger.')">▶️</button></li>
-                        <li>Wait! Flip the egg now. <button class="sentence-btn" onclick="speak('Wait! Flip the egg now.')">▶️</button></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="category-section">
-            <h2 class="category-title">Mixing & Combining</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🥄">🥄</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Mix
-                                <button class="speaker-btn" onclick="speak('Mix')" aria-label="Listen to Mix">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يخلط</span>
-                            <span class="phonetic">(يُخَلِّطُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To put two or more things together.</p>
-                    <ul class="examples-list">
-                        <li>Mix flour and sugar. <button class="sentence-btn" onclick="speak('Mix flour and sugar.')">▶️</button></li>
-                        <li>I mix the eggs. <button class="sentence-btn" onclick="speak('I mix the eggs.')">▶️</button></li>
-                        <li>Mix the salad well. <button class="sentence-btn" onclick="speak('Mix the salad well.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🌪️">🌪️</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Blend
-                                <button class="speaker-btn" onclick="speak('Blend')" aria-label="Listen to Blend">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يخلط بالخلاط</span>
-                            <span class="phonetic">(يُخَلِّطُ بِالْخَلَّاطِ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To mix food together using a machine until smooth.</p>
-                    <ul class="examples-list">
-                        <li>Blend fruit for a smoothie. <button class="sentence-btn" onclick="speak('Blend fruit for a smoothie.')">▶️</button></li>
-                        <li>I blend the soup. <button class="sentence-btn" onclick="speak('I blend the soup.')">▶️</button></li>
-                        <li>Use the blender to blend. <button class="sentence-btn" onclick="speak('Use the blender to blend.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🍜">🍜</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Stir
-                                <button class="speaker-btn" onclick="speak('Stir')" aria-label="Listen to Stir">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يحرك</span>
-                            <span class="phonetic">(يُحَرِّكُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To move a spoon around in food to mix it.</p>
-                    <ul class="examples-list">
-                        <li>Stir your tea. <button class="sentence-btn" onclick="speak('Stir your tea.')">▶️</button></li>
-                        <li>Stir the soup constantly. <button class="sentence-btn" onclick="speak('Stir the soup constantly.')">▶️</button></li>
-                        <li>Don't forget to stir. <button class="sentence-btn" onclick="speak('Don\'t forget to stir.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🍰">🍰</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Whip
-                                <button class="speaker-btn" onclick="speak('Whip')" aria-label="Listen to Whip">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يخفق</span>
-                            <span class="phonetic">(يَخْفُقُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To beat food quickly to add air and make it fluffy.</p>
-                    <ul class="examples-list">
-                        <li>Whip the cream for cake. <button class="sentence-btn" onclick="speak('Whip the cream for cake.')">▶️</button></li>
-                        <li>I whip the eggs. <button class="sentence-btn" onclick="speak('I whip the eggs.')">▶️</button></li>
-                        <li>Use a whisk to whip. <button class="sentence-btn" onclick="speak('Use a whisk to whip.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🍕">🍕</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Knead
-                                <button class="speaker-btn" onclick="speak('Knead')" aria-label="Listen to Knead">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يعجن</span>
-                            <span class="phonetic">(يَعْجِنُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To press and fold dough with your hands.</p>
-                    <ul class="examples-list">
-                        <li>Knead the bread dough. <button class="sentence-btn" onclick="speak('Knead the bread dough.')">▶️</button></li>
-                        <li>I like to knead pizza dough. <button class="sentence-btn" onclick="speak('I like to knead pizza dough.')">▶️</button></li>
-                        <li>Knead it for ten minutes. <button class="sentence-btn" onclick="speak('Knead it for ten minutes.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="➕">➕</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Add
-                                <button class="speaker-btn" onclick="speak('Add')" aria-label="Listen to Add">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يضيف</span>
-                            <span class="phonetic">(يُضِيفُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To put something into something else.</p>
-                    <ul class="examples-list">
-                        <li>Add some salt to the soup. <button class="sentence-btn" onclick="speak('Add some salt to the soup.')">▶️</button></li>
-                        <li>I add honey to tea. <button class="sentence-btn" onclick="speak('I add honey to tea.')">▶️</button></li>
-                        <li>Don't add too much. <button class="sentence-btn" onclick="speak('Don\'t add too much.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🧂">🧂</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Sprinkle
-                                <button class="speaker-btn" onclick="speak('Sprinkle')" aria-label="Listen to Sprinkle">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يرش</span>
-                            <span class="phonetic">(يَرُشُّ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To drop small pieces of something over food.</p>
-                    <ul class="examples-list">
-                        <li>Sprinkle cheese on pasta. <button class="sentence-btn" onclick="speak('Sprinkle cheese on pasta.')">▶️</button></li>
-                        <li>I sprinkle sugar on fruit. <button class="sentence-btn" onclick="speak('I sprinkle sugar on fruit.')">▶️</button></li>
-                        <li>Add a sprinkle of salt. <button class="sentence-btn" onclick="speak('Add a sprinkle of salt.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🌾">🌾</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Sift
-                                <button class="speaker-btn" onclick="speak('Sift')" aria-label="Listen to Sift">🔊</button>
-                            </div>
-                            <span class="arabic-trans">ينخل</span>
-                            <span class="phonetic">(يَنْخُلُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To pass dry food through a tool with small holes.</p>
-                    <ul class="examples-list">
-                        <li>Sift the flour first. <button class="sentence-btn" onclick="speak('Sift the flour first.')">▶️</button></li>
-                        <li>You must sift the sugar. <button class="sentence-btn" onclick="speak('You must sift the sugar.')">▶️</button></li>
-                        <li>It makes the cake light. <button class="sentence-btn" onclick="speak('It makes the cake light.')">▶️</button></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <div class="category-section">
-            <h2 class="category-title">Serving & Other Actions</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🍽️">🍽️</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Serve
-                                <button class="speaker-btn" onclick="speak('Serve')" aria-label="Listen to Serve">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يقدم</span>
-                            <span class="phonetic">(يُقَدِّمُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To put food on plates and give it to people.</p>
-                    <ul class="examples-list">
-                        <li>I serve dinner at 8. <button class="sentence-btn" onclick="speak('I serve dinner at 8.')">▶️</button></li>
-                        <li>Serve the cake now. <button class="sentence-btn" onclick="speak('Serve the cake now.')">▶️</button></li>
-                        <li>Time to serve! <button class="sentence-btn" onclick="speak('Time to serve!')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🫗">🫗</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Pour
-                                <button class="speaker-btn" onclick="speak('Pour')" aria-label="Listen to Pour">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يسكب</span>
-                            <span class="phonetic">(يَسْكُبُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To make a liquid flow from one place to another.</p>
-                    <ul class="examples-list">
-                        <li>Pour some milk for me. <button class="sentence-btn" onclick="speak('Pour some milk for me.')">▶️</button></li>
-                        <li>Be careful when you pour. <button class="sentence-btn" onclick="speak('Be careful when you pour.')">▶️</button></li>
-                        <li>Pour juice into the glass. <button class="sentence-btn" onclick="speak('Pour juice into the glass.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🕳️">🕳️</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Drain
-                                <button class="speaker-btn" onclick="speak('Drain')" aria-label="Listen to Drain">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يصفي</span>
-                            <span class="phonetic">(يُصَفِّي)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To remove water or liquid from food.</p>
-                    <ul class="examples-list">
-                        <li>Drain the pasta water. <button class="sentence-btn" onclick="speak('Drain the pasta water.')">▶️</button></li>
-                        <li>I drain the beans first. <button class="sentence-btn" onclick="speak('I drain the beans first.')">▶️</button></li>
-                        <li>Use a tool to drain it. <button class="sentence-btn" onclick="speak('Use a tool to drain it.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🍋">🍋</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Squeeze
-                                <button class="speaker-btn" onclick="speak('Squeeze')" aria-label="Listen to Squeeze">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يعصر</span>
-                            <span class="phonetic">(يَعْصِرُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To press something hard to get liquid out of it.</p>
-                    <ul class="examples-list">
-                        <li>Squeeze the lemon on fish. <button class="sentence-btn" onclick="speak('Squeeze the lemon on fish.')">▶️</button></li>
-                        <li>I squeeze fresh oranges. <button class="sentence-btn" onclick="speak('I squeeze fresh oranges.')">▶️</button></li>
-                        <li>Squeeze the tomato to remove seeds. <button class="sentence-btn" onclick="speak('Squeeze the tomato to remove seeds.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🥔">🥔</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Mash
-                                <button class="speaker-btn" onclick="speak('Mash')" aria-label="Listen to Mash">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يهرس</span>
-                            <span class="phonetic">(يَهْرِسُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To press soft food until it becomes smooth and soft.</p>
-                    <ul class="examples-list">
-                        <li>I mash the potatoes. <button class="sentence-btn" onclick="speak('I mash the potatoes.')">▶️</button></li>
-                        <li>Mash the banana with a fork. <button class="sentence-btn" onclick="speak('Mash the banana with a fork.')">▶️</button></li>
-                        <li>It is easy to mash. <button class="sentence-btn" onclick="speak('It is easy to mash.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="🧈">🧈</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Spread
-                                <button class="speaker-btn" onclick="speak('Spread')" aria-label="Listen to Spread">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يدهن / يفرد</span>
-                            <span class="phonetic">(يَدْهَنُ / يَفْرِدُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To put a soft food over a surface.</p>
-                    <ul class="examples-list">
-                        <li>Spread butter on the toast. <button class="sentence-btn" onclick="speak('Spread butter on the toast.')">▶️</button></li>
-                        <li>I spread jam on the bread. <button class="sentence-btn" onclick="speak('I spread jam on the bread.')">▶️</button></li>
-                        <li>Spread it evenly. <button class="sentence-btn" onclick="speak('Spread it evenly.')">▶️</button></li>
-                    </ul>
-                </div>
-                <div class="card">
-                    <div class="word-header">
-                        <div class="verb-icon" data-emoji="👅">👅</div>
-                        <div class="word-text">
-                            <div class="english-word">
-                                Taste
-                                <button class="speaker-btn" onclick="speak('Taste')" aria-label="Listen to Taste">🔊</button>
-                            </div>
-                            <span class="arabic-trans">يتذوق</span>
-                            <span class="phonetic">(يَتَذَوَّقُ)</span>
-                        </div>
-                    </div>
-                    <p class="definition">To try a small amount of food to check the flavor.</p>
-                    <ul class="examples-list">
-                        <li>Taste the soup before you serve it. <button class="sentence-btn" onclick="speak('Taste the soup before you serve it.')">▶️</button></li>
-                        <li>Does it taste good? <button class="sentence-btn" onclick="speak('Does it taste good?')">▶️</button></li>
-                        <li>Can I taste a cookie? <button class="sentence-btn" onclick="speak('Can I taste a cookie?')">▶️</button></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">📚 Vocabulary</button>
+    <button class="tab-btn" onclick="switchTab(1)">💬 Expressions</button>
+    <button class="tab-btn" onclick="switchTab(2)">🗣️ Dialogues</button>
+    <button class="tab-btn" onclick="switchTab(3)">⚠️ Common Mistakes</button>
+  </div>
+
+  <!-- TAB 1: VOCABULARY -->
+  <div class="tab-content active" id="tab0">
+    <div class="card">
+      <div class="card-title"><span class="icon">🔪</span> Preparation & Cutting</div>
+      <div class="word-grid" id="prepGrid"></div>
     </div>
-    <div id="tab2" class="tab-content">
-        <div class="card-grid">
-            <div class="card">
-                <div class="expression-header">
-                    <span class="expression-english">Whip up a snack</span>
-                    <button class="speaker-btn" onclick="speak('Whip up a snack')" aria-label="Listen">🔊</button>
-                </div>
-                <span class="arabic-trans">تحضير وجبة خفيفة</span>
-                <span class="phonetic">(وِيپْ أَبْ أَ سْنَاكْ)</span>
-                <ul class="examples-list" style="margin-top: 12px;">
-                    <li>I can whip up a sandwich. <button class="sentence-btn" onclick="speak('I can whip up a sandwich.')">▶️</button></li>
-                    <li>Let's whip up some eggs. <button class="sentence-btn" onclick="speak('Let\'s whip up some eggs.')">▶️</button></li>
-                    <li>She can whip up lunch fast. <button class="sentence-btn" onclick="speak('She can whip up lunch fast.')">▶️</button></li>
-                </ul>
-            </div>
-            <div class="card">
-                <div class="expression-header">
-                    <span class="expression-english">Add a sprinkle of salt</span>
-                    <button class="speaker-btn" onclick="speak('Add a sprinkle of salt')" aria-label="Listen">🔊</button>
-                </div>
-                <span class="arabic-trans">إضافة رشة ملح</span>
-                <span class="phonetic">(آدْ أَ سْبْرِينْكَلْ أُوفْ سُولْتْ)</span>
-                <ul class="examples-list" style="margin-top: 12px;">
-                    <li>Add a sprinkle of salt. <button class="sentence-btn" onclick="speak('Add a sprinkle of salt.')">▶️</button></li>
-                    <li>The soup needs a sprinkle of salt. <button class="sentence-btn" onclick="speak('The soup needs a sprinkle of salt.')">▶️</button></li>
-                    <li>I always add a sprinkle. <button class="sentence-btn" onclick="speak('I always add a sprinkle.')">▶️</button></li>
-                </ul>
-            </div>
-            <div class="card">
-                <div class="expression-header">
-                    <span class="expression-english">Peel and chop</span>
-                    <button class="speaker-btn" onclick="speak('Peel and chop')" aria-label="Listen">🔊</button>
-                </div>
-                <span class="arabic-trans">قشر وقطع</span>
-                <span class="phonetic">(بِيلْ أَنْدْ تْشُوبْ)</span>
-                <ul class="examples-list" style="margin-top: 12px;">
-                    <li>First, peel and chop the onions. <button class="sentence-btn" onclick="speak('First, peel and chop the onions.')">▶️</button></li>
-                    <li>I have to peel and chop the carrots. <button class="sentence-btn" onclick="speak('I have to peel and chop the carrots.')">▶️</button></li>
-                    <li>Can you peel and chop them? <button class="sentence-btn" onclick="speak('Can you peel and chop them?')">▶️</button></li>
-                </ul>
-            </div>
-            <div class="card">
-                <div class="expression-header">
-                    <span class="expression-english">Heat up the food</span>
-                    <button class="speaker-btn" onclick="speak('Heat up the food')" aria-label="Listen">🔊</button>
-                </div>
-                <span class="arabic-trans">تسخين الطعام</span>
-                <span class="phonetic">(هِيتْ أَبْ ذَا فُودْ)</span>
-                <ul class="examples-list" style="margin-top: 12px;">
-                    <li>I will heat up the pizza. <button class="sentence-btn" onclick="speak('I will heat up the pizza.')">▶️</button></li>
-                    <li>Can you heat up the soup? <button class="sentence-btn" onclick="speak('Can you heat up the soup?')">▶️</button></li>
-                    <li>Heat it up for lunch. <button class="sentence-btn" onclick="speak('Heat it up for lunch.')">▶️</button></li>
-                </ul>
-            </div>
-            <div class="card">
-                <div class="expression-header">
-                    <span class="expression-english">Stir it well</span>
-                    <button class="speaker-btn" onclick="speak('Stir it well')" aria-label="Listen">🔊</button>
-                </div>
-                <span class="arabic-trans">حركه جيدا</span>
-                <span class="phonetic">(سْتِيرْ إِتْ وِيلْ)</span>
-                <ul class="examples-list" style="margin-top: 12px;">
-                    <li>Add sugar and stir it well. <button class="sentence-btn" onclick="speak('Add sugar and stir it well.')">▶️</button></li>
-                    <li>You must stir it well. <button class="sentence-btn" onclick="speak('You must stir it well.')">▶️</button></li>
-                    <li>Please stir the tea well. <button class="sentence-btn" onclick="speak('Please stir the tea well.')">▶️</button></li>
-                </ul>
-            </div>
-            <div class="card">
-                <div class="expression-header">
-                    <span class="expression-english">Spread the jam</span>
-                    <button class="speaker-btn" onclick="speak('Spread the jam')" aria-label="Listen">🔊</button>
-                </div>
-                <span class="arabic-trans">ادهن المربى</span>
-                <span class="phonetic">(سْبْرِيدْ ذَا چَامْ)</span>
-                <ul class="examples-list" style="margin-top: 12px;">
-                    <li>I like to spread the jam on toast. <button class="sentence-btn" onclick="speak('I like to spread the jam on toast.')">▶️</button></li>
-                    <li>Spread the jam on the bread. <button class="sentence-btn" onclick="speak('Spread the jam on the bread.')">▶️</button></li>
-                    <li>Can you spread the jam for me? <button class="sentence-btn" onclick="speak('Can you spread the jam for me?')">▶️</button></li>
-                </ul>
-            </div>
-            <div class="card">
-                <div class="expression-header">
-                    <span class="expression-english">Boil some water</span>
-                    <button class="speaker-btn" onclick="speak('Boil some water')" aria-label="Listen">🔊</button>
-                </div>
-                <span class="arabic-trans">اغل بعض الماء</span>
-                <span class="phonetic">(بُويْلْ سَمْ وُوتَرْ)</span>
-                <ul class="examples-list" style="margin-top: 12px;">
-                    <li>Can you boil some water? <button class="sentence-btn" onclick="speak('Can you boil some water?')">▶️</button></li>
-                    <li>I need to boil some water for tea. <button class="sentence-btn" onclick="speak('I need to boil some water for tea.')">▶️</button></li>
-                    <li>Wait for the pot to boil some water. <button class="sentence-btn" onclick="speak('Wait for the pot to boil some water.')">▶️</button></li>
-                </ul>
-            </div>
-            <div class="card">
-                <div class="expression-header">
-                    <span class="expression-english">Serve it hot</span>
-                    <button class="speaker-btn" onclick="speak('Serve it hot')" aria-label="Listen">🔊</button>
-                </div>
-                <span class="arabic-trans">قدمه ساخنا</span>
-                <span class="phonetic">(سِيرْفْ إِتْ هُوتْ)</span>
-                <ul class="examples-list" style="margin-top: 12px;">
-                    <li>Please serve it hot. <button class="sentence-btn" onclick="speak('Please serve it hot.')">▶️</button></li>
-                    <li>I want to serve it hot. <button class="sentence-btn" onclick="speak('I want to serve it hot.')">▶️</button></li>
-                    <li>Always serve dinner hot. <button class="sentence-btn" onclick="speak('Always serve dinner hot.')">▶️</button></li>
-                </ul>
-            </div>
-        </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">🔥</span> Heat & Cooking Methods</div>
+      <div class="word-grid" id="heatGrid"></div>
     </div>
-    <div id="tab3" class="tab-content">
-        <div class="dialogue-box">
-            <div class="dialogue-title">1. Making Breakfast</div>
-            <button class="dialogue-play-btn" onclick="playDialogue('dialogue1')">🔊 Play Dialogue</button>
-            <div id="dialogue1">
-                <p class="dialogue-line"><strong>Adam:</strong> Can I help you whip up a snack?</p>
-                <p class="dialogue-line"><strong>Mom:</strong> Yes! Please break two eggs into the bowl.</p>
-                <p class="dialogue-line"><strong>Adam:</strong> Should I add a sprinkle of salt?</p>
-                <p class="dialogue-line"><strong>Mom:</strong> Yes, then stir it well while I heat the pan.</p>
-                <p class="dialogue-line"><strong>Adam:</strong> I will toast the bread now.</p>
-                <p class="dialogue-line"><strong>Mom:</strong> Good! Then you can spread the jam on it.</p>
-            </div>
-        </div>
-        <div class="dialogue-box">
-            <div class="dialogue-title">2. Helping with Dinner</div>
-            <button class="dialogue-play-btn" onclick="playDialogue('dialogue2')">🔊 Play Dialogue</button>
-            <div id="dialogue2">
-                <p class="dialogue-line"><strong>Sara:</strong> Should I wash the carrots first?</p>
-                <p class="dialogue-line"><strong>Dad:</strong> Yes, then peel and chop them.</p>
-                <p class="dialogue-line"><strong>Sara:</strong> I will boil some water for the soup too.</p>
-                <p class="dialogue-line"><strong>Dad:</strong> Great. Don't forget to add the vegetables.</p>
-                <p class="dialogue-line"><strong>Sara:</strong> I will stir it so it does not burn.</p>
-                <p class="dialogue-line"><strong>Dad:</strong> Let it simmer, then we can serve it hot.</p>
-            </div>
-        </div>
-        <div class="dialogue-box">
-            <div class="dialogue-title">3. Baking a Cake</div>
-            <button class="dialogue-play-btn" onclick="playDialogue('dialogue3')">🔊 Play Dialogue</button>
-            <div id="dialogue3">
-                <p class="dialogue-line"><strong>Nadia:</strong> Let's bake a cake for my brother.</p>
-                <p class="dialogue-line"><strong>Omar:</strong> I will measure the flour and sift it.</p>
-                <p class="dialogue-line"><strong>Nadia:</strong> I will mix the sugar and milk together.</p>
-                <p class="dialogue-line"><strong>Omar:</strong> Now we blend everything and pour it into the pan.</p>
-                <p class="dialogue-line"><strong>Nadia:</strong> Should we put it in the oven to bake?</p>
-                <p class="dialogue-line"><strong>Omar:</strong> Yes! Then we can taste it later.</p>
-            </div>
-        </div>
-        <div class="dialogue-box">
-            <div class="dialogue-title">4. Making Fresh Juice</div>
-            <button class="dialogue-play-btn" onclick="playDialogue('dialogue4')">🔊 Play Dialogue</button>
-            <div id="dialogue4">
-                <p class="dialogue-line"><strong>Leo:</strong> I want to squeeze some oranges.</p>
-                <p class="dialogue-line"><strong>Mona:</strong> Okay! Wash them and slice them in half.</p>
-                <p class="dialogue-line"><strong>Leo:</strong> I will squeeze them into the jug now.</p>
-                <p class="dialogue-line"><strong>Mona:</strong> Please pour the juice into my glass.</p>
-                <p class="dialogue-line"><strong>Leo:</strong> Should I add some crushed ice?</p>
-                <p class="dialogue-line"><strong>Mona:</strong> Yes, it will taste very good!</p>
-            </div>
-        </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">🥣</span> Mixing & Combining</div>
+      <div class="word-grid" id="mixGrid"></div>
     </div>
-    <div id="tab4" class="tab-content">
-        <div class="mistake-card">
-            <span class="wrong">I am baking the potatoes in hot oil.</span>
-            <span class="right">I am frying the potatoes in hot oil.</span>
-            <p class="explanation">Use 'fry' for oil in a pan. Use 'bake' for the oven.</p>
-        </div>
-        <div class="mistake-card">
-            <span class="wrong">Please peel the milk into the glass.</span>
-            <span class="right">Please pour the milk into the glass.</span>
-            <p class="explanation">'Peel' is for fruit skin. Use 'pour' for liquids like milk or water.</p>
-        </div>
-        <div class="mistake-card">
-            <span class="wrong">I will sprinkle the water into the bowl.</span>
-            <span class="right">I will pour the water into the bowl.</span>
-            <p class="explanation">'Sprinkle' is for dry things like salt or sugar. Use 'pour' for liquids.</p>
-        </div>
-        <div class="mistake-card">
-            <span class="wrong">I want to mash the carrots into thin slices.</span>
-            <span class="right">I want to slice the carrots.</span>
-            <p class="explanation">'Mash' means to crush into a soft paste. 'Slice' means to cut into flat pieces.</p>
-        </div>
-        <div class="mistake-card">
-            <span class="wrong">Boil the bread in the toaster.</span>
-            <span class="right">Toast the bread in the toaster.</span>
-            <p class="explanation">We 'boil' things in hot water. We use dry heat to 'toast' bread.</p>
-        </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">🍽️</span> Serving & Other Actions</div>
+      <div class="word-grid" id="serveGrid"></div>
     </div>
+  </div>
+
+  <!-- TAB 2: EXPRESSIONS -->
+  <div class="tab-content" id="tab1">
+    <div class="card">
+      <div class="card-title"><span class="icon">💬</span> Useful Cooking Expressions</div>
+      <div id="expressionsList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: DIALOGUES -->
+  <div class="tab-content" id="tab2">
+    <div class="card">
+      <div class="card-title"><span class="icon">🗣️</span> Cooking Conversations</div>
+      <div id="dialoguesList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: COMMON MISTAKES -->
+  <div class="tab-content" id="tab3">
+    <div class="card">
+      <div class="card-title"><span class="icon">⚠️</span> Common Mistakes to Avoid</div>
+      <div id="mistakesList"></div>
+    </div>
+  </div>
 </div>
 
 <script>
-    let speechSpeed = 0.9;
+// ==================== DATA ====================
 
-    function speak(text) {
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.rate = speechSpeed;
-            utterance.pitch = 1;
-            utterance.lang = 'en-US';
-            window.speechSynthesis.speak(utterance);
-        } else {
-            alert('Sorry, your browser does not support text-to-speech.');
-        }
+const vocabData = {
+  prep: [
+    { word: "Chop", emoji: "🔪", phonetic: "تْشَاپ", arabic: "يقطع", def: "To cut food into small, irregular pieces.", sentences: ["Chop the onions finely.", "She chopped the carrots for the soup.", "Please chop some garlic for me."] },
+    { word: "Slice", emoji: "🍞", phonetic: "سْلايس", arabic: "يشريح", def: "To cut food into thin, flat pieces.", sentences: ["Slice the bread evenly.", "He sliced the tomato into rounds.", "Slice the cheese thinly."] },
+    { word: "Dice", emoji: "🎲", phonetic: "دايس", arabic: "يقطع مكعبات", def: "To cut food into small, uniform cubes.", sentences: ["Dice the potatoes into small cubes.", "She diced the bell peppers.", "Dice the chicken breast."] },
+    { word: "Peel", emoji: "🥔", phonetic: "بِيل", arabic: "يقشر", def: "To remove the outer skin of a fruit or vegetable.", sentences: ["Peel the banana before eating.", "He peeled the orange quickly.", "Peel the potatoes first."] },
+    { word: "Wash", emoji: "💧", phonetic: "وَاش", arabic: "يغسل", def: "To clean food with water.", sentences: ["Wash your hands before cooking.", "She washed the lettuce under cold water.", "Wash the rice thoroughly."] },
+    { word: "Measure", emoji: "📏", phonetic: "مِيجَر", arabic: "يقيس", def: "To determine the amount of an ingredient.", sentences: ["Measure two cups of flour.", "He measured the oil carefully.", "Measure the salt precisely."] },
+    { word: "Grate", emoji: "🧀", phonetic: "غْرَيت", arabic: "يبشر", def: "To rub food against a rough surface to make small pieces.", sentences: ["Grate the cheese over the pasta.", "She grated some lemon zest.", "Grate the carrots for the salad."] },
+    { word: "Break", emoji: "🥚", phonetic: "بْرَيك", arabic: "يكسر", def: "To separate into pieces, especially eggs.", sentences: ["Break two eggs into a bowl.", "He broke the chocolate bar.", "Break the bread into chunks."] },
+    { word: "Crush", emoji: "🧄", phonetic: "كْرَاش", arabic: "يسحق", def: "To press something hard until it breaks into small pieces.", sentences: ["Crush the garlic with a knife.", "She crushed the crackers for the crust.", "Crush the peppercorns coarsely."] }
+  ],
+  heat: [
+    { word: "Fry", emoji: "🍳", phonetic: "فْرَاي", arabic: "يقلي", def: "To cook food in hot oil or fat.", sentences: ["Fry the eggs in butter.", "She fried the chicken until golden.", "Fry the onions until soft."] },
+    { word: "Boil", emoji: "♨️", phonetic: "بْوِيل", arabic: "يغلي", def: "To heat a liquid until bubbles form and rise.", sentences: ["Boil the water for the pasta.", "He boiled the eggs for ten minutes.", "Boil the potatoes until tender."] },
+    { word: "Simmer", emoji: "🍲", phonetic: "سِيمَر", arabic: "يطهو على نار هادئة", def: "To cook gently in liquid just below boiling point.", sentences: ["Simmer the sauce for 20 minutes.", "She simmered the soup slowly.", "Simmer the stew on low heat."] },
+    { word: "Steam", emoji: "💨", phonetic: "سْتِيم", arabic: "يطهو بالبخار", def: "To cook food using hot steam from boiling water.", sentences: ["Steam the vegetables for 5 minutes.", "He steamed the fish with ginger.", "Steam the dumplings until soft."] },
+    { word: "Roast", emoji: "🍗", phonetic: "رُوست", arabic: "يشوي في الفرن", def: "To cook food in an oven using dry heat.", sentences: ["Roast the chicken at 200°C.", "She roasted the vegetables with herbs.", "Roast the beef for two hours."] },
+    { word: "Bake", emoji: "🎂", phonetic: "بَيك", arabic: "يخبز", def: "To cook food in an oven, especially bread and cakes.", sentences: ["Bake the cake for 30 minutes.", "He baked fresh bread this morning.", "Bake the cookies at 180°C."] },
+    { word: "Grill", emoji: "🔥", phonetic: "غْرِيل", arabic: "يشوي على الشواية", def: "To cook food over direct heat, usually on a metal frame.", sentences: ["Grill the steaks for 4 minutes each side.", "She grilled the peppers until charred.", "Grill the fish with lemon."] },
+    { word: "Heat", emoji: "🌡️", phonetic: "هِيت", arabic: "يسخن", def: "To make something warm or hot.", sentences: ["Heat the milk in a saucepan.", "He heated the oil before frying.", "Heat the soup until warm."] },
+    { word: "Toast", emoji: "🍞", phonetic: "تُوست", arabic: "يحمص", def: "To brown food by exposing it to heat, especially bread.", sentences: ["Toast the bread until golden.", "She toasted the nuts in a pan.", "Toast the sandwich lightly."] },
+    { word: "Flip", emoji: "🥞", phonetic: "فْلِب", arabic: "يقلب", def: "To turn food over to cook the other side.", sentences: ["Flip the pancake when bubbles appear.", "He flipped the burger on the grill.", "Flip the omelette carefully."] }
+  ],
+  mix: [
+    { word: "Mix", emoji: "🥄", phonetic: "مِيكس", arabic: "يخلط", def: "To combine ingredients together.", sentences: ["Mix the flour and sugar together.", "She mixed the salad dressing.", "Mix everything in a large bowl."] },
+    { word: "Blend", emoji: "🥤", phonetic: "بْلِند", arabic: "يخلط بالخلاط", def: "To mix ingredients smoothly, usually with a blender.", sentences: ["Blend the fruits into a smoothie.", "He blended the soup until smooth.", "Blend the sauce for 30 seconds."] },
+    { word: "Stir", emoji: "🥄", phonetic: "سْتِر", arabic: "يحرك", def: "To move a spoon around in a liquid or mixture.", sentences: ["Stir the soup occasionally.", "She stirred the coffee with a spoon.", "Stir the sauce to prevent burning."] },
+    { word: "Whip", emoji: "🍦", phonetic: "وِيب", arabic: "يخفق", def: "To beat air into a mixture to make it light and fluffy.", sentences: ["Whip the cream until stiff.", "He whipped the egg whites.", "Whip the butter and sugar together."] },
+    { word: "Knead", emoji: "🍞", phonetic: "نِيد", arabic: "يعجن", def: "To press and fold dough with your hands.", sentences: ["Knead the dough for 10 minutes.", "She kneaded the bread dough firmly.", "Knead until the dough is smooth."] },
+    { word: "Add", emoji: "➕", phonetic: "آد", arabic: "يضيف", def: "To put an ingredient into a mixture.", sentences: ["Add salt to taste.", "She added the eggs one by one.", "Add the spices at the end."] },
+    { word: "Sprinkle", emoji: "✨", phonetic: "سْبرِنْكَل", arabic: "يرش", def: "To scatter small amounts of something over food.", sentences: ["Sprinkle cheese on top.", "He sprinkled herbs over the dish.", "Sprinkle sugar on the berries."] },
+    { word: "Sift", emoji: "🌾", phonetic: "سِيفت", arabic: "ينخل", def: "To pass dry ingredients through a fine mesh to remove lumps.", sentences: ["Sift the flour before measuring.", "She sifted the cocoa powder.", "Sift the dry ingredients together."] }
+  ],
+  serve: [
+    { word: "Serve", emoji: "🍽️", phonetic: "سِيرف", arabic: "يقدم", def: "To present food to be eaten.", sentences: ["Serve the soup hot.", "She served the meal on a large plate.", "Serve immediately after cooking."] },
+    { word: "Pour", emoji: "🫗", phonetic: "بُور", arabic: "يسكب", def: "To transfer liquid from a container.", sentences: ["Pour the sauce over the pasta.", "He poured the batter into the pan.", "Pour the milk into a cup."] },
+    { word: "Drain", emoji: "🚰", phonetic: "درَين", arabic: "يصفّي", def: "To remove liquid from food by pouring it off.", sentences: ["Drain the pasta well.", "She drained the canned beans.", "Drain the fried food on paper towels."] },
+    { word: "Squeeze", emoji: "🍋", phonetic: "سْكْوِيز", arabic: "يعصر", def: "To press something firmly to extract liquid.", sentences: ["Squeeze the lemon over the fish.", "He squeezed the orange for juice.", "Squeeze the garlic through a press."] },
+    { word: "Mash", emoji: "🥔", phonetic: "مَاش", arabic: "يهرس", def: "To crush food into a soft, smooth mass.", sentences: ["Mash the potatoes with butter.", "She mashed the avocado for guacamole.", "Mash the bananas for the bread."] },
+    { word: "Spread", emoji: "🧈", phonetic: "سْبرِد", arabic: "يدهن / يفرد", def: "To apply a soft substance over a surface.", sentences: ["Spread butter on the toast.", "He spread jam on the bread.", "Spread the frosting on the cake."] },
+    { word: "Taste", emoji: "👅", phonetic: "تَيست", arabic: "يتذوق", def: "To try a small amount of food to check flavor.", sentences: ["Taste the soup before serving.", "She tasted the sauce and added salt.", "Taste it and tell me what you think."] }
+  ]
+};
+
+const expressionsData = [
+  { expr: "Turn up the heat", phonetic: "تِيرن أَب ذَا هِيت", arabic: "ارفع الحرارة", meaning: "Increase the temperature on the stove.", sentences: ["Turn up the heat to boil the water faster.", "Can you turn up the heat? The soup is taking too long.", "Turn up the heat so the pan gets hot."] },
+  { expr: "Turn down the heat", phonetic: "تِيرن دَاون ذَا هِيت", arabic: "اخفض الحرارة", meaning: "Decrease the temperature on the stove.", sentences: ["Turn down the heat so the sauce doesn't burn.", "Please turn down the heat — it's too high.", "Turn down the heat and let it simmer."] },
+  { expr: "Set the table", phonetic: "سِت ذَا تَيْبُل", arabic: "يرتب الطاولة", meaning: "Arrange plates, utensils, and glasses for a meal.", sentences: ["Can you set the table for dinner?", "She set the table with candles and flowers.", "Help me set the table, please."] },
+  { expr: "Whip up", phonetic: "وِيب أَب", arabic: "يحضر بسرعة", meaning: "To prepare a meal quickly and easily.", sentences: ["I can whip up a salad in five minutes.", "She whipped up a delicious soup.", "Let's whip up something simple for lunch."] },
+  { expr: "Cut down on", phonetic: "كَت دَاون أَن", arabic: "يقلل من", meaning: "To reduce the amount of something.", sentences: ["I need to cut down on sugar.", "He cut down on salt for health reasons.", "Let's cut down on oil in this recipe."] },
+  { expr: "Run out of", phonetic: "رَن أَاوت أَف", arabic: "ينفذ من", meaning: "To have no more of an ingredient left.", sentences: ["We ran out of eggs.", "She ran out of flour while baking.", "I ran out of olive oil."] },
+  { expr: "Heat up", phonetic: "هِيت أَب", arabic: "يسخن", meaning: "To warm food that was previously cooked.", sentences: ["Heat up the leftovers for lunch.", "Can you heat up the soup?", "I need to heat up this pizza."] },
+  { expr: "Chop up", phonetic: "تْشَاپ أَب", arabic: "يقطع قطعا صغيرة", meaning: "To cut something into small pieces.", sentences: ["Chop up the onions for the stew.", "He chopped up some fresh herbs.", "Chop up the vegetables before adding them."] }
+];
+
+const dialoguesData = [
+  {
+    title: "In the Kitchen - Making Breakfast",
+    lines: [
+      { speaker: "Mom", text: "Can you wash the tomatoes and chop them up?" },
+      { speaker: "Lina", text: "Sure! Should I slice them or dice them?" },
+      { speaker: "Mom", text: "Dice them, please. And don't forget to peel the cucumber." },
+      { speaker: "Lina", text: "Okay. Should I fry the eggs now?" },
+      { speaker: "Mom", text: "Yes, heat the pan first, then add some oil." },
+      { speaker: "Lina", text: "Got it! I'll flip them carefully so they don't break." }
+    ]
+  },
+  {
+    title: "Baking a Cake",
+    lines: [
+      { speaker: "Sara", text: "First, we need to measure the flour and sugar." },
+      { speaker: "Tom", text: "Should I sift the flour first?" },
+      { speaker: "Sara", text: "Yes, sift it to remove any lumps." },
+      { speaker: "Tom", text: "Now I'll break the eggs into a bowl and whip them." },
+      { speaker: "Sara", text: "Great! Then mix everything together and pour the batter into the pan." },
+      { speaker: "Tom", text: "How long should we bake it?" }
+    ]
+  },
+  {
+    title: "Cooking Dinner Together",
+    lines: [
+      { speaker: "Chef", text: "Let's start by boiling the water for the pasta." },
+      { speaker: "Student", text: "While it boils, should I chop the garlic?" },
+      { speaker: "Chef", text: "Yes, and crush it too. Then grate some Parmesan cheese." },
+      { speaker: "Student", text: "The water is boiling. Should I add the pasta now?" },
+      { speaker: "Chef", text: "Yes, and stir it so it doesn't stick together." },
+      { speaker: "Student", text: "When it's done, I'll drain it and mix it with the sauce." }
+    ]
+  },
+  {
+    title: "At a Restaurant Kitchen",
+    lines: [
+      { speaker: "Waiter", text: "The customer wants grilled salmon with steamed vegetables." },
+      { speaker: "Cook", text: "I'll grill the salmon and steam the broccoli and carrots." },
+      { speaker: "Waiter", text: "Don't forget to squeeze some lemon over the fish." },
+      { speaker: "Cook", text: "Of course. Should I mash the potatoes too?" },
+      { speaker: "Waiter", text: "Yes, and sprinkle some herbs on top before you serve it." },
+      { speaker: "Cook", text: "The dish is ready. I'll pour the sauce and send it out." }
+    ]
+  }
+];
+
+const mistakesData = [
+  {
+    wrong: "I will cut the onion in small pieces.",
+    right: "I will chop the onion into small pieces.",
+    explain: "Use 'chop' (not 'cut') when you mean cutting into irregular pieces. Also, use 'into' (not 'in') when describing the result of cutting."
+  },
+  {
+    wrong: "Please boil the water for make tea.",
+    right: "Please boil the water to make tea.",
+    explain: "Use the infinitive form 'to make' (not 'for make') to express purpose. 'For' is followed by a noun or gerund (-ing form)."
+  },
+  {
+    wrong: "She fried the chicken on oil.",
+    right: "She fried the chicken in oil.",
+    right2: "She cooked the chicken with oil.",
+    explain: "Use 'in oil' (not 'on oil') when cooking with oil. 'On' is used for surfaces like a grill or pan."
+  },
+  {
+    wrong: "I need to add more salt, because it is not enough tasty.",
+    right: "I need to add more salt because it is not tasty enough.",
+    explain: "Place 'enough' after the adjective ('tasty enough'), not before it. 'Enough' follows adjectives but precedes nouns."
+  },
+  {
+    wrong: "He bakes a cake in the stove.",
+    right: "He bakes a cake in the oven.",
+    explain: "Use 'oven' (not 'stove') for baking. A stove is the top surface with burners; the oven is the enclosed compartment below."
+  }
+];
+
+// ==================== RENDER FUNCTIONS ====================
+
+function renderVocab() {
+  const categories = { prep: 'prepGrid', heat: 'heatGrid', mix: 'mixGrid', serve: 'serveGrid' };
+  for (const [cat, gridId] of Object.entries(categories)) {
+    const grid = document.getElementById(gridId);
+    grid.innerHTML = vocabData[cat].map(item => `
+      <div class="word-card">
+        <div class="word-header">
+          <div class="word-emoji">${item.emoji}</div>
+          <div class="word-title">
+            <h3>${item.word}</h3>
+            <div class="word-phonetic">${item.phonetic}</div>
+            <div class="word-arabic">${item.arabic}</div>
+          </div>
+          <button class="audio-btn" onclick="speak('${item.word}', this)" title="Pronounce">🔊</button>
+        </div>
+        <div class="word-definition">${item.def}</div>
+        <ul class="sentence-list">
+          ${item.sentences.map((s, i) => `<li onclick="speak('${s.replace(/'/g, "\'")}', this)"><span class="play-icon">▶️</span> ${s}</li>`).join('')}
+        </ul>
+      </div>
+    `).join('');
+  }
+}
+
+function renderExpressions() {
+  document.getElementById('expressionsList').innerHTML = expressionsData.map((item, idx) => `
+    <div class="expr-card">
+      <div class="expr-header">
+        <div style="flex:1">
+          <div class="expr-text">${item.expr}</div>
+          <div class="expr-phonetic">${item.phonetic}</div>
+          <div class="expr-arabic">${item.arabic}</div>
+        </div>
+        <button class="audio-btn" onclick="speak('${item.expr}', this)" title="Pronounce">🔊</button>
+      </div>
+      <div class="expr-meaning">${item.meaning}</div>
+      <ul class="sentence-list">
+        ${item.sentences.map(s => `<li onclick="speak('${s.replace(/'/g, "\'")}', this)"><span class="play-icon">▶️</span> ${s}</li>`).join('')}
+      </ul>
+    </div>
+  `).join('');
+}
+
+function renderDialogues() {
+  document.getElementById('dialoguesList').innerHTML = dialoguesData.map((dialogue, dIdx) => `
+    <div class="dialogue-card">
+      <div class="dialogue-title">${dialogue.title}</div>
+      <button class="play-dialogue-btn" onclick="playDialogue(${dIdx}, this)">
+        🔊 Play Dialogue
+      </button>
+      ${dialogue.lines.map((line, lIdx) => `
+        <div class="dialogue-line" id="d${dIdx}l${lIdx}">
+          <span class="speaker">${line.speaker}:</span> ${line.text}
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function renderMistakes() {
+  document.getElementById('mistakesList').innerHTML = mistakesData.map(item => `
+    <div class="mistake-card">
+      <div><span class="mistake-wrong">❌ ${item.wrong}</span></div>
+      <div style="margin-top:6px"><span class="mistake-right">✅ ${item.right}</span></div>
+      ${item.right2 ? `<div style="margin-top:4px"><span class="mistake-right">✅ ${item.right2}</span></div>` : ''}
+      <div class="mistake-explain">💡 ${item.explain}</div>
+    </div>
+  `).join('');
+}
+
+// ==================== AUDIO ====================
+
+let currentUtterance = null;
+
+function getSpeed() {
+  return parseFloat(document.getElementById('speed').value);
+}
+
+document.getElementById('speed').addEventListener('input', function() {
+  document.getElementById('speedValue').textContent = this.value + 'x';
+});
+
+function speak(text, btn) {
+  if (!window.speechSynthesis) {
+    alert('Sorry, your browser does not support speech synthesis.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  if (currentUtterance && btn && btn.classList.contains('playing')) {
+    btn.classList.remove('playing');
+    currentUtterance = null;
+    return;
+  }
+  document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-US';
+  utterance.rate = getSpeed();
+  utterance.pitch = 1;
+  if (btn) btn.classList.add('playing');
+  utterance.onend = () => { if (btn) btn.classList.remove('playing'); currentUtterance = null; };
+  utterance.onerror = () => { if (btn) btn.classList.remove('playing'); currentUtterance = null; };
+  currentUtterance = utterance;
+  window.speechSynthesis.speak(utterance);
+}
+
+function playDialogue(dIdx, btn) {
+  if (!window.speechSynthesis) {
+    alert('Sorry, your browser does not support speech synthesis.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const dialogue = dialoguesData[dIdx];
+  let lineIndex = 0;
+  function speakNext() {
+    if (lineIndex >= dialogue.lines.length) {
+      btn.classList.remove('playing');
+      btn.textContent = '🔊 Play Dialogue';
+      return;
     }
+    const line = dialogue.lines[lineIndex];
+    document.querySelectorAll('.dialogue-line').forEach(el => el.style.background = '');
+    const lineEl = document.getElementById(`d${dIdx}l${lineIndex}`);
+    if (lineEl) lineEl.style.background = '#e0e7ff';
+    const utterance = new SpeechSynthesisUtterance(line.text);
+    utterance.lang = 'en-US';
+    utterance.rate = getSpeed();
+    utterance.onend = () => {
+      if (lineEl) lineEl.style.background = '';
+      lineIndex++;
+      setTimeout(speakNext, 400);
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+  btn.classList.add('playing');
+  btn.textContent = '⏹️ Stop';
+  speakNext();
+}
 
-    function playDialogue(dialogueId) {
-        const dialogueBox = document.getElementById(dialogueId);
-        const lines = dialogueBox.querySelectorAll('.dialogue-line');
-        let index = 0;
+// ==================== TABS & KEYBOARD ====================
 
-        function speakNext() {
-            if (index < lines.length) {
-                const text = lines[index].textContent.replace(/^[^:]+:/, '').trim();
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.rate = speechSpeed;
-                utterance.pitch = 1;
-                utterance.lang = 'en-US';
-                utterance.onend = function() {
-                    index++;
-                    setTimeout(speakNext, 500);
-                };
-                window.speechSynthesis.speak(utterance);
-            }
-        }
+let activeTab = 0;
+const tabContents = document.querySelectorAll('.tab-content');
+const tabBtns = document.querySelectorAll('.tab-btn');
 
-        window.speechSynthesis.cancel();
-        speakNext();
-    }
+function switchTab(index) {
+  activeTab = index;
+  tabContents.forEach((t, i) => t.classList.toggle('active', i === index));
+  tabBtns.forEach((b, i) => b.classList.toggle('active', i === index));
+}
 
-    function openTab(evt, tabName) {
-        const tabContents = document.querySelectorAll('.tab-content');
-        tabContents.forEach(content => content.classList.remove('active'));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') {
+    switchTab((activeTab + 1) % tabContents.length);
+  } else if (e.key === 'ArrowLeft') {
+    switchTab((activeTab - 1 + tabContents.length) % tabContents.length);
+  }
+});
 
-        const tabLinks = document.querySelectorAll('.tab-link');
-        tabLinks.forEach(link => link.classList.remove('active'));
+// ==================== INIT ====================
 
-        document.getElementById(tabName).classList.add('active');
-        evt.currentTarget.classList.add('active');
-    }
-
-    document.addEventListener('keydown', function(e) {
-        const activeTab = document.querySelector('.tab-link.active');
-        const tabs = Array.from(document.querySelectorAll('.tab-link'));
-        let index = tabs.indexOf(activeTab);
-
-        if (e.key === 'ArrowRight') {
-            e.preventDefault();
-            index = (index + 1) % tabs.length;
-            tabs[index].click();
-        } else if (e.key === 'ArrowLeft') {
-            e.preventDefault();
-            index = (index - 1 + tabs.length) % tabs.length;
-            tabs[index].click();
-        }
-    });
+renderVocab();
+renderExpressions();
+renderDialogues();
+renderMistakes();
 </script>
-
 </body>
 </html>
